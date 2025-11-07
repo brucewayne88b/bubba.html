@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Bubba 💖</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+    opacity: 0;
+    animation: fadeIn 2s ease-in forwards;
+  }
+
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+
+  h1 {
+    font-size: 2em;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  input {
+    padding: 10px 15px;
+    border-radius: 25px;
+    border: none;
+    outline: none;
+    font-size: 1em;
+    text-align: center;
+    margin-bottom: 15px;
+  }
+
+  button {
+    padding: 10px 25px;
+    border: none;
+    border-radius: 25px;
+    background-color: #e94560;
+    color: white;
+    font-size: 1em;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background-color: #ff6f91;
+    transform: scale(1.05);
+  }
+
+  #message {
+    display: none;
+    text-align: center;
+    max-width: 80%;
+    margin-top: 30px;
+    font-size: 1.1em;
+    line-height: 1.6;
+  }
+
+  canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+
+<h1>You are the...? ☀️🌙</h1>
+<input type="text" id="answer" placeholder="Type your answer here..." />
+<button onclick="checkAnswer()">Click here to unlock love 💌</button>
+
+<div id="message">
+  <p>✨ Happy Birthday my baby, my world and my favourite person. You are everything i ever prayed for. We are everything I ever prayed for and today's the day that you came into this world, to make it a better place, to be my bubba and to be the perfect person you are. Iam beyond grateful for you bubba. Itna pyar hey mujhe apse, I cannot say it in words. 💙 </p>
+</div>
+
+<canvas id="confetti"></canvas>
+
+<iframe style="border-radius:12px; margin-top: 20px;" 
+    src="https://open.spotify.com/embed/track/7eadaD2SBArRbebB9CP70X?utm_source=generator&theme=0" 
+    width="80%" height="80" frameBorder="0" 
+    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+</iframe>
+
+<script>
+  const correctAnswer = "sun to your moon";
+  const message = document.getElementById("message");
+  const confettiCanvas = document.getElementById("confetti");
+  const ctx = confettiCanvas.getContext("2d");
+  const bgMusic = document.getElementById("bgMusic");
+
+  // Resize confetti canvas
+  confettiCanvas.width = window.innerWidth;
+  confettiCanvas.height = window.innerHeight;
+
+  let confetti = [];
+  function initConfetti() {
+    for (let i = 0; i < 120; i++) {
+      confetti.push({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight - window.innerHeight,
+        r: Math.random() * 6 + 2,
+        d: Math.random() * 0.5 + 0.5,
+        color: ['#f9d923', '#e94560', '#ffb6b9', '#c38b8b'][Math.floor(Math.random() * 4)],
+        tilt: Math.floor(Math.random() * 10) - 10
+      });
+    }
+  }
+
+  function drawConfetti() {
+    ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+    confetti.forEach(p => {
+      ctx.beginPath();
+      ctx.lineWidth = p.r;
+      ctx.strokeStyle = p.color;
+      ctx.moveTo(p.x + p.tilt + p.r / 3, p.y);
+      ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r / 5);
+      ctx.stroke();
+    });
+    updateConfetti();
+  }
+
+  function updateConfetti() {
+    confetti.forEach(p => {
+      p.y += p.d;
+      if (p.y > confettiCanvas.height) p.y = -10;
+    });
+  }
+
+  function burstConfetti() {
+    initConfetti();
+    setInterval(drawConfetti, 16);
+  }
+
+  function checkAnswer() {
+    const userAnswer = document.getElementById("answer").value.trim().toLowerCase();
+    if (userAnswer === correctAnswer) {
+      message.style.display = "block";
+      burstConfetti();
+      bgMusic.play();
+    } else {
+      alert("nuhuh, try again jaan🌙");
+    }
+  }
+
+  window.addEventListener("resize", () => {
+    confettiCanvas.width = window.innerWidth;
+    confettiCanvas.height = window.innerHeight;
+  });
+</script>
+
+</body>
+</html>
